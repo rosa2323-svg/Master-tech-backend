@@ -46,8 +46,8 @@ public interface DetalleVentaRepository
               AND v.fecha <  :hasta
               AND v.estado <> 'ANULADA'
             GROUP BY p.id, p.nombre
-            ORDER BY unidades DESC, p.nombre
-            LIMIT :limite
+            ORDER BY unidades DESC, ingreso DESC, p.nombre
+                        LIMIT :limite
             """, nativeQuery = true)
     List<VentaAgrupadaProjection> topProductos(@Param("desde") LocalDateTime desde,
                                                @Param("hasta") LocalDateTime hasta,

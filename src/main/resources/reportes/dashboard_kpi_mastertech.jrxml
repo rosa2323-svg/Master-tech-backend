@@ -1,0 +1,768 @@
+<!-- Created with Jaspersoft Studio version 7.0.1.final using JasperReports Library version 7.0.1-573496633c2b4074e32f433154b543003f7d2498  -->
+<jasperReport name="dashboard_kpi_mastertech" language="java" columnCount="1" pageWidth="842" pageHeight="595" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="842" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3aaff041-e12d-4ae3-a096-ad865fe70d5d" summaryWithPageHeaderAndFooter="true">
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<parameter name="DATOS" class="java.util.Map">
+		<defaultValueExpression><![CDATA[new java.util.HashMap()]]></defaultValueExpression>
+	</parameter>
+	<query language="sql"><![CDATA[]]></query>
+	<background height="595" splitType="Stretch">
+		<element kind="rectangle" uuid="067e48e0-f4d2-41cf-9705-a6382063523f" x="0" y="0" width="230" height="595" backcolor="#14131F">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<pen lineWidth="0.0"/>
+		</element>
+		<element kind="rectangle" uuid="cc2ed843-e21d-4892-b92c-1c284055267a" x="0" y="0" width="230" height="6" backcolor="#DC3545">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<pen lineWidth="0.0"/>
+		</element>
+		<element kind="staticText" uuid="1c52be6f-67f6-4290-bf7b-59cf1189f44b" x="24" y="68" width="190" height="16" forecolor="#ADB5BD" fontName="DejaVu Sans" fontSize="9.0" bold="false" vTextAlign="Top">
+			<text><![CDATA[Panel de indicadores]]></text>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="line" uuid="5e368187-96a2-4dec-ab5c-7cd4e80acf2e" x="24" y="98" width="182" height="1" forecolor="#2B2A3A">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="textField" uuid="411da05d-4180-4712-a7e4-14c09c3db325" x="24" y="560" width="190" height="14" forecolor="#ADB5BD" fontName="DejaVu Sans" fontSize="8.0" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("generado")]]></expression>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="staticText" uuid="f88695b8-8669-4649-87f5-5f56ff1d5a31" x="119" y="36" width="80" height="40" forecolor="#DC2626" fontName="DejaVu Sans" fontSize="20.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[TECH]]></text>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="staticText" uuid="8b13a260-e05e-417c-b926-f4f5174b18d0" x="24" y="36" width="101" height="40" forecolor="#FFFFFF" fontName="DejaVu Sans" fontSize="20.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[MASTER]]></text>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</background>
+	<title height="520" splitType="Stretch">
+		<element kind="staticText" uuid="8675c1b8-59fa-4633-82a7-abe8443d47a5" x="24" y="116" width="182" height="12" forecolor="#DC3545" markup="styled" fontName="DejaVu Sans" fontSize="8.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[PERIODO]]></text>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="textField" uuid="31a7ae5d-97cf-4aef-a25f-fa287aaaebe4" x="24" y="130" width="182" height="22" forecolor="#FFFFFF" fontName="DejaVu Sans" fontSize="14.0" blankWhenNull="true" bold="true" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("periodo.etiqueta")]]></expression>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="textField" uuid="8199bb3f-a68c-43eb-931b-1f159cae436d" x="24" y="153" width="182" height="22" forecolor="#ADB5BD" fontName="DejaVu Sans" fontSize="8.0" bold="false" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("periodo.rango")]]></expression>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="line" uuid="15cb9331-adc3-4ac5-ad09-259069f8b04b" x="24" y="182" width="182" height="1" forecolor="#2B2A3A" backcolor="#2B2A3A">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="staticText" uuid="52e46dce-2a67-4455-8e90-2360527182fe" x="24" y="198" width="182" height="12" forecolor="#DC3545" fontName="DejaVu Sans" fontSize="8.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[PRODUCTO MÁS VENDIDO]]></text>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="textField" uuid="c03f907f-9a6f-440b-8290-437d1338b61f" x="24" y="250" width="182" height="14" forecolor="#ADB5BD" fontName="DejaVu Sans" fontSize="9.0" bold="false" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("kpi.topUnidades")]]></expression>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="textField" uuid="f43aac0a-74c3-4ccf-8389-6b119e625b32" x="24" y="212" width="182" height="34" forecolor="#FFFFFF" fontName="DejaVu Sans" fontSize="11.0" bold="true" vTextAlign="Top">
+			<expression><![CDATA[(String)$P{DATOS}.get("kpi.topNombre")]]></expression>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="line" uuid="2c971cd3-6878-4004-8fd3-8144733c65a3" x="24" y="280" width="182" height="1" forecolor="#2B2A3A" backcolor="#2B2A3A">
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="staticText" uuid="cc3de1db-7638-447c-9c4d-73f27983e3e4" x="24" y="296" width="182" height="12" forecolor="#DC3545" fontName="DejaVu Sans" fontSize="8.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[CLIENTES CON COMPRA (PROM. DIARIO)]]></text>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="textField" uuid="a29667e3-804a-4da0-b808-41a35e2cd3e0" x="24" y="310" width="182" height="36" forecolor="#FFFFFF" fontName="DejaVu Sans" fontSize="26.0" bold="true" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("kpi.clientesProm")]]></expression>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="line" uuid="0b7c6d0f-9b91-4984-9268-465f337c7b45" x="24" y="362" width="182" height="1" forecolor="#2B2A3A" backcolor="#2B2A3A">
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="staticText" uuid="4c1acb88-d835-4ca4-8509-3fdafd8d219c" x="24" y="378" width="182" height="12" forecolor="#DC3545" fontName="DejaVu Sans" fontSize="8.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[USUARIOS NUEVOS (TOTAL DEL PERIODO)]]></text>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="textField" uuid="d65892c9-b4c6-41d2-921e-b56adc0874a1" x="24" y="392" width="182" height="36" forecolor="#FFFFFF" fontName="DejaVu Sans" fontSize="26.0" bold="true" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("kpi.usuariosNuevos")]]></expression>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="staticText" uuid="21bf60e1-3e74-4089-b911-ed8a6a3e2e3e" x="250" y="20" width="400" height="34" forecolor="#212529" fontName="DejaVu Sans" fontSize="24.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Indicadores (KPI)]]></text>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="staticText" uuid="21ca6ad5-a528-45f1-a3c0-6c8b8464c99c" x="250" y="56" width="572" height="14" forecolor="#6C757D" fontName="DejaVu Sans" fontSize="9.0" bold="false" vTextAlign="Middle">
+			<text><![CDATA[Resumen de ventas y usuarios de Master Tech, calculado con los datos reales de la tienda.]]></text>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="line" uuid="dfbc13a2-ab81-4dac-85a5-298e8495907a" x="250" y="78" width="572" height="1" forecolor="#DEE2E6" backcolor="#2B2A3A">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+		</element>
+		<element kind="rectangle" uuid="6f3862bd-c4fb-42ad-8e6d-247fdfdd5929" x="250" y="94" width="280" height="70" radius="4">
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<pen lineWidth="0.0"/>
+		</element>
+		<element kind="rectangle" uuid="b1c9168e-eeeb-4f75-aae6-ca873caec4b2" x="250" y="94" width="5" height="70" forecolor="#DC3545" backcolor="#DC3545" radius="0">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<pen lineWidth="0.0"/>
+		</element>
+		<element kind="rectangle" uuid="3cfd11aa-70eb-4a5c-bc81-2ea288ee046a" x="542" y="94" width="280" height="70" radius="4">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<pen lineWidth="0.0"/>
+		</element>
+		<element kind="rectangle" uuid="42274cf1-a8da-4339-ab77-8408de673a17" x="542" y="94" width="5" height="70" forecolor="#DC3545" backcolor="#06D6A0" radius="0">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<pen lineWidth="0.0"/>
+		</element>
+		<element kind="staticText" uuid="49431b30-e18d-49dd-b5c6-41cdd6856938" x="264" y="102" width="256" height="12" forecolor="#6C757D" fontName="DejaVu Sans" fontSize="8.0" bold="false" vTextAlign="Middle">
+			<text><![CDATA[Ingreso diario (hoy)]]></text>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="textField" uuid="9e3d151c-ae43-4209-8d88-c70e41da7dde" x="264" y="116" width="256" height="28" forecolor="#212529" fontName="DejaVu Sans" fontSize="20.0" linkType="None" linkTarget="Self" bold="true" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("ing.hoy")]]></expression>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="textField" uuid="963448e2-91c2-4bc5-9556-42943322a6ed" x="264" y="146" width="256" height="12" forecolor="#DC3545" fontName="DejaVu Sans" fontSize="8.0" bold="false" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("ing.vsAyer")]]></expression>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="staticText" uuid="cd181867-b9f5-4260-910d-15cbd4d29dc9" x="556" y="102" width="256" height="12" forecolor="#6C757D" fontName="DejaVu Sans" fontSize="8.0" bold="false" vTextAlign="Middle">
+			<text><![CDATA[Ingreso promedio (periodo)]]></text>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="textField" uuid="01678ae7-92b2-47f6-a554-294946334793" x="556" y="116" width="170" height="28" forecolor="#212529" fontName="DejaVu Sans" fontSize="20.0" bold="true" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("ing.promedio")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+		</element>
+		<element kind="staticText" uuid="1fd3cc0f-cfe6-4dd1-bbc6-73aab84ddb75" x="726" y="116" width="80" height="28" forecolor="#6C757D" fontName="DejaVu Sans" fontSize="9.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[/ día]]></text>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="textField" uuid="38bf0665-5c86-4ece-8db7-869239eb32fc" x="556" y="146" width="256" height="12" forecolor="#6C757D" fontName="DejaVu Sans" fontSize="8.0" bold="false" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("ing.ticket")]]></expression>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="rectangle" uuid="21a42ffb-7b8d-43b7-acd0-3db8fc95daaf" x="250" y="180" width="572" height="170" backcolor="#F8F9FA" radius="4">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<pen lineWidth="1.0" lineColor="#DEE2E6"/>
+		</element>
+		<element kind="rectangle" uuid="fb730685-4161-4c6c-9e75-3d8ad56ce2c9" x="250" y="180" width="5" height="170" forecolor="#DC3545" backcolor="#DC3545" radius="0">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<pen lineWidth="0.0"/>
+		</element>
+		<element kind="staticText" uuid="3fca01b7-0de3-4bda-a8a2-782e48a7f768" x="264" y="188" width="250" height="16" forecolor="#212529" fontName="DejaVu Sans" fontSize="11.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Productos vendidos]]></text>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="textField" uuid="39da00fb-656a-4402-b10f-b6d4744297a3" x="560" y="188" width="250" height="16" forecolor="#6C757D" fontName="DejaVu Sans" fontSize="8.0" bold="false" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("prod.total")]]></expression>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="staticText" uuid="880f3f61-3419-462c-a50f-dee721e7efeb" x="264" y="210" width="250" height="12" forecolor="#6C757D" fontName="DejaVu Sans" fontSize="8.0" bold="false" vTextAlign="Middle">
+			<text><![CDATA[Por categoría]]></text>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="staticText" uuid="6566194a-848e-45c0-8a06-44ac79a8a5d9" x="540" y="210" width="270" height="12" forecolor="#6C757D" fontName="DejaVu Sans" fontSize="8.0" bold="false" vTextAlign="Middle">
+			<text><![CDATA[Top 5 productos]]></text>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+		</element>
+		<element kind="textField" uuid="97984d30-b922-4084-b90c-43fbd90bc71c" x="264" y="226" width="100" height="14" forecolor="#212529" fontName="DejaVu Sans" fontSize="9.0" bold="false" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("cat.1.nombre")]]></expression>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="textField" uuid="918d10f6-5d4e-434b-9196-bbb79e41879f" x="264" y="248" width="100" height="14" forecolor="#212529" fontName="DejaVu Sans" fontSize="9.0" bold="false" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("cat.2.nombre")]]></expression>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="textField" uuid="2f4014eb-fd8a-4c45-991f-02c337b93499" x="264" y="270" width="100" height="14" forecolor="#212529" fontName="DejaVu Sans" fontSize="9.0" bold="false" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("cat.3.nombre")]]></expression>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+		</element>
+		<element kind="textField" uuid="261c526a-35be-4589-b36c-86af3b8b6ae5" x="264" y="292" width="100" height="14" forecolor="#212529" fontName="DejaVu Sans" fontSize="9.0" bold="false" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("cat.4.nombre")]]></expression>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="textField" uuid="0ccc7250-cd30-4522-a0b1-68fd135da114" x="264" y="314" width="100" height="14" forecolor="#212529" fontName="DejaVu Sans" fontSize="9.0" bold="false" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("cat.5.nombre")]]></expression>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+		</element>
+		<element kind="textField" uuid="489a393f-708f-4179-9882-c613f28c7c1a" x="364" y="226" width="146" height="14" forecolor="#212529" fontName="DejaVu Sans" fontSize="9.0" bold="false" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("cat.1.detalle")]]></expression>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+		</element>
+		<element kind="textField" uuid="4e44ca5b-5297-4920-9548-d49faded18a8" x="364" y="248" width="146" height="14" forecolor="#212529" fontName="DejaVu Sans" fontSize="9.0" bold="false" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("cat.2.detalle")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+		</element>
+		<element kind="textField" uuid="817d60e7-8dbc-494c-9824-dca9a8e67ecc" x="364" y="270" width="146" height="14" forecolor="#212529" fontName="DejaVu Sans" fontSize="9.0" bold="false" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("cat.3.detalle")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="textField" uuid="1fcef965-dfb5-4583-9baa-0268bcd3180b" x="364" y="292" width="146" height="14" forecolor="#212529" fontName="DejaVu Sans" fontSize="9.0" bold="false" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("cat.4.detalle")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="textField" uuid="5f15fdf0-4cba-4c67-81a8-b6872523030b" x="364" y="314" width="146" height="14" forecolor="#212529" fontName="DejaVu Sans" fontSize="9.0" bold="false" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("cat.5.detalle")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="textField" uuid="3c06a604-a4e4-485f-a4fc-a8d9ec1cdf77" x="540" y="226" width="175" height="14" forecolor="#212529" fontName="DejaVu Sans" fontSize="7.5" bold="false" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("top.1.nombre")]]></expression>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+		</element>
+		<element kind="textField" uuid="a57336e6-2aad-454c-af6e-6b9a05d56a80" x="540" y="248" width="175" height="14" forecolor="#212529" fontName="DejaVu Sans" fontSize="7.5" bold="false" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("top.2.nombre")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="textField" uuid="a4de6e45-a465-4394-8d17-58de4d8b71bd" x="540" y="270" width="175" height="14" forecolor="#212529" fontName="DejaVu Sans" fontSize="7.5" bold="false" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("top.3.nombre")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="textField" uuid="2b8f9b00-07d6-4cfb-bd04-226b5ebc660d" x="540" y="292" width="175" height="14" forecolor="#212529" fontName="DejaVu Sans" fontSize="7.5" bold="false" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("top.4.nombre")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="textField" uuid="2ed24a63-0019-44cc-8da9-157de0bb24b3" x="540" y="314" width="175" height="14" forecolor="#212529" fontName="DejaVu Sans" fontSize="7.5" bold="false" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("top.5.nombre")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="textField" uuid="407498a5-8461-4608-b1eb-82a14aa48df1" x="715" y="226" width="95" height="14" forecolor="#6C757D" fontName="DejaVu Sans" fontSize="8.0" bold="false" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("top.1.detalle")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="textField" uuid="d4bbc8a0-cf9f-4db5-ba78-434d418c1269" x="715" y="248" width="95" height="14" forecolor="#6C757D" fontName="DejaVu Sans" fontSize="8.0" bold="false" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("top.2.detalle")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="textField" uuid="1f8bf440-5270-4c43-8fc6-e6d5be860d1e" x="715" y="270" width="95" height="14" forecolor="#6C757D" fontName="DejaVu Sans" fontSize="8.0" bold="false" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("top.3.detalle")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="textField" uuid="34943f69-6c11-4ddc-999c-e3e626acc268" x="715" y="292" width="95" height="14" forecolor="#6C757D" fontName="DejaVu Sans" fontSize="8.0" bold="false" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("top.4.detalle")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="textField" uuid="5e604d43-1f2c-496b-9e82-4cb5ca0c3134" x="715" y="314" width="95" height="14" forecolor="#6C757D" fontName="DejaVu Sans" fontSize="8.0" bold="false" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("top.5.detalle")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="rectangle" uuid="9c15cd43-c550-4f01-adbc-b924990ef480" x="250" y="364" width="572" height="156" backcolor="#F8F9FA" radius="4">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<pen lineColor="#DEE2E6"/>
+		</element>
+		<element kind="rectangle" uuid="0c85015a-2d78-4295-a733-dc6ce4ce7f1e" x="250" y="364" width="5" height="156" backcolor="#06D6A0">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<pen lineWidth="0.0"/>
+		</element>
+		<element kind="staticText" uuid="6d44d3ea-5ee4-4081-ac59-1c64918d87a9" x="264" y="372" width="300" height="16" forecolor="#212529" fontName="DejaVu Sans" fontSize="11.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Concentración de ingresos por producto]]></text>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+		</element>
+		<element kind="textField" uuid="912c469d-ddc3-499e-97d1-09adb0dd9550" x="560" y="372" width="250" height="16" forecolor="#6C757D" fontName="DejaVu Sans" fontSize="8.0" bold="false" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("conc.resumen")]]></expression>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="textField" uuid="73843fad-4f5c-4f12-a0a2-075750a148c5" x="264" y="392" width="330" height="14" forecolor="#212529" fontName="DejaVu Sans" fontSize="9.0" bold="false" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("conc.1.nombre")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="textField" uuid="155ceebe-cc27-4bd1-ba7e-f5c7b697af2a" x="264" y="412" width="330" height="14" forecolor="#212529" fontName="DejaVu Sans" fontSize="9.0" bold="false" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("conc.2.nombre")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="textField" uuid="a0b8961f-be18-4327-a2ec-709e7c636398" x="264" y="432" width="330" height="14" forecolor="#212529" fontName="DejaVu Sans" fontSize="9.0" bold="false" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("conc.3.nombre")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="textField" uuid="39d24a36-9c71-4b2a-b956-6e3f5a03f386" x="264" y="452" width="330" height="14" forecolor="#212529" fontName="DejaVu Sans" fontSize="9.0" bold="false" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("conc.4.nombre")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="textField" uuid="233bf4af-3ad7-437e-9971-0956edf7b660" x="264" y="472" width="330" height="14" forecolor="#212529" fontName="DejaVu Sans" fontSize="9.0" bold="false" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("conc.5.nombre")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="textField" uuid="b10a68be-8068-4943-b952-367035e2dd9f" x="264" y="492" width="330" height="14" forecolor="#6C757D" fontName="DejaVu Sans" fontSize="9.0" bold="false" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("conc.6.nombre")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="textField" uuid="645aa13d-f661-4a55-9de3-1bd74f80b4e5" x="594" y="392" width="216" height="14" forecolor="#212529" fontName="DejaVu Sans" fontSize="9.0" bold="false" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("conc.1.detalle")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="textField" uuid="ca566476-cd8c-4068-847e-ee93882d2e52" x="594" y="412" width="216" height="14" forecolor="#212529" fontName="DejaVu Sans" fontSize="9.0" bold="false" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("conc.2.detalle")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="textField" uuid="5fa5d1d7-fa00-4958-aae0-ea9878dce704" x="594" y="432" width="216" height="14" forecolor="#212529" fontName="DejaVu Sans" fontSize="9.0" bold="false" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("conc.3.detalle")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+		</element>
+		<element kind="textField" uuid="fb306531-defb-4f72-9760-eaccace55527" x="594" y="452" width="216" height="14" forecolor="#212529" fontName="DejaVu Sans" fontSize="9.0" bold="false" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("conc.4.detalle")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+		</element>
+		<element kind="textField" uuid="72c0e74b-6a18-4272-b710-f4ea0b025427" x="594" y="472" width="216" height="14" forecolor="#212529" fontName="DejaVu Sans" fontSize="9.0" bold="false" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("conc.5.detalle")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+		</element>
+		<element kind="textField" uuid="bb0f970f-28a5-4652-82ef-881a40323ec1" x="594" y="492" width="216" height="14" forecolor="#6C757D" fontName="DejaVu Sans" fontSize="9.0" bold="false" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("conc.6.detalle")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+		</element>
+		<element kind="image" uuid="89ccfad2-aad1-4f44-802b-afdd9770ad8e" x="264" y="241" width="246" height="4" scaleImage="FillFrame" onErrorType="Blank">
+			<expression><![CDATA[(java.awt.Image)$P{DATOS}.get("cat.1.barra")]]></expression>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="image" uuid="298eb487-6535-4487-89e3-877e6da5b921" x="264" y="263" width="246" height="4" scaleImage="FillFrame" onErrorType="Blank">
+			<expression><![CDATA[(java.awt.Image)$P{DATOS}.get("cat.2.barra")]]></expression>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+		</element>
+		<element kind="image" uuid="05123eac-7bdb-49ca-8fc3-f208a9ae52c9" x="264" y="285" width="246" height="4" scaleImage="FillFrame" onErrorType="Blank">
+			<expression><![CDATA[(java.awt.Image)$P{DATOS}.get("cat.3.barra")]]></expression>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+		</element>
+		<element kind="image" uuid="104b9c45-b9eb-4999-ab64-e46beb9d5c15" x="264" y="307" width="246" height="4" scaleImage="FillFrame" onErrorType="Blank">
+			<expression><![CDATA[(java.awt.Image)$P{DATOS}.get("cat.4.barra")]]></expression>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="image" uuid="4b402a1c-e336-4135-93b4-064c76c36af1" x="264" y="329" width="246" height="4" scaleImage="FillFrame" onErrorType="Blank">
+			<expression><![CDATA[(java.awt.Image)$P{DATOS}.get("cat.5.barra")]]></expression>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="image" uuid="e16de6d4-a8f0-4d9e-843b-2d37ef558510" x="264" y="407" width="546" height="4" scaleImage="FillFrame" onErrorType="Blank">
+			<expression><![CDATA[(java.awt.Image)$P{DATOS}.get("conc.1.barra")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="image" uuid="6a4e760c-0046-4b3c-91eb-a6e4f23d6d28" x="264" y="427" width="546" height="4" scaleImage="FillFrame" onErrorType="Blank">
+			<expression><![CDATA[(java.awt.Image)$P{DATOS}.get("conc.2.barra")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+		</element>
+		<element kind="image" uuid="cc83d1a9-2ed8-403e-a3e1-9635ffe16f7e" x="264" y="447" width="546" height="4" scaleImage="FillFrame" onErrorType="Blank">
+			<expression><![CDATA[(java.awt.Image)$P{DATOS}.get("conc.3.barra")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="image" uuid="4bf4357c-8ceb-4e8d-a5bd-0e11d7dbfbc7" x="264" y="467" width="546" height="4" scaleImage="FillFrame" onErrorType="Blank">
+			<expression><![CDATA[(java.awt.Image)$P{DATOS}.get("conc.4.barra")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+		</element>
+		<element kind="image" uuid="5d7abbeb-15bc-4b4b-89e6-24bc0117c8da" x="264" y="487" width="546" height="4" scaleImage="FillFrame" onErrorType="Blank">
+			<expression><![CDATA[(java.awt.Image)$P{DATOS}.get("conc.5.barra")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<element kind="image" uuid="72127159-daeb-4f95-9de2-f09e0b26e771" x="264" y="507" width="546" height="4" scaleImage="FillFrame" onErrorType="Blank">
+			<expression><![CDATA[(java.awt.Image)$P{DATOS}.get("conc.6.barra")]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</title>
+	<pageFooter height="44" splitType="Stretch">
+		<element kind="line" uuid="1c135faf-9791-42c6-a410-ff028de37c2e" x="250" y="0" width="572" height="1">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="staticText" uuid="dd3f6caa-ad54-4426-9caa-314165ecf9e2" x="250" y="8" width="420" height="14" forecolor="#6C757D" fontName="DejaVu Sans" fontSize="8.0" vTextAlign="Middle">
+			<text><![CDATA[Lima, Perú | soporte@mastertech.pe | +51 999 888 777]]></text>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="textField" uuid="37fe5ad5-9ca4-4cd7-ad57-5a08d193222a" x="710" y="8" width="112" height="14" forecolor="#212529" fontName="DejaVu Sans" fontSize="8.0" bold="true" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA["Página " + $V{PAGE_NUMBER}]]></expression>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</pageFooter>
+	<summary height="518" splitType="Stretch">
+		<element kind="staticText" uuid="6f3ff34c-2654-46ef-9303-e1dde4c7c471" x="250" y="20" width="400" height="34" forecolor="#212529" fontName="DejaVu Sans" fontSize="24.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Tendencias]]></text>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="staticText" uuid="818fbd3d-e0de-449a-857f-455cb340c4a6" x="250" y="56" width="572" height="14" forecolor="#6C757D" fontName="DejaVu Sans" fontSize="9.0" bold="false" vTextAlign="Middle">
+			<text><![CDATA[Detalle de ventas y usuarios en el periodo]]></text>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="rectangle" uuid="c8da72d1-2e44-49e2-9acb-16388b72b85f" x="250" y="84" width="572" height="210" radius="4">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<pen lineColor="#DEE2E6"/>
+		</element>
+		<element kind="rectangle" uuid="78162cbd-f432-47b8-aa2e-e3ef02b2edda" x="250" y="84" width="5" height="210" backcolor="#DC3545">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<pen lineWidth="0.0"/>
+		</element>
+		<element kind="staticText" uuid="66f047ee-6629-4b55-9013-628606fab95e" x="264" y="92" width="250" height="16" forecolor="#212529" fontName="DejaVu Sans" fontSize="11.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Tendencia de ventas]]></text>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="textField" uuid="84cb8898-e105-451a-a802-63a1588a4f29" x="560" y="92" width="250" height="14" forecolor="#6C757D" fontName="DejaVu Sans" fontSize="8.0" evaluationTime="Report" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA[(String)$P{DATOS}.get("tend.subtitulo")]]></expression>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="rectangle" uuid="26e619a1-01f6-4e01-a500-5f220cd6f939" x="250" y="308" width="280" height="210" backcolor="#FFFFFF">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<pen lineColor="#DEE2E6"/>
+		</element>
+		<element kind="rectangle" uuid="5caf3598-337f-4ab5-b2f6-07f9fb9f57ea" x="250" y="308" width="5" height="210" backcolor="#06D6A0">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<pen lineWidth="0.0"/>
+		</element>
+		<element kind="staticText" uuid="4f7283ae-a3df-4656-a72e-ce8cebd1e314" x="264" y="316" width="252" height="16" forecolor="#212529" fontName="DejaVu Sans" fontSize="11.0" bold="true" hTextAlign="Left" vTextAlign="Middle">
+			<text><![CDATA[Frecuencia de compra]]></text>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="staticText" uuid="c5aff441-cd29-4e52-ab7f-75f7b146d446" x="264" y="332" width="252" height="12" forecolor="#6C757D" fontName="DejaVu Sans" fontSize="8.0" bold="false" hTextAlign="Left" vTextAlign="Middle">
+			<text><![CDATA[Clientes con compra según el día de la semana]]></text>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="rectangle" uuid="f5fd82b5-3871-4e11-a8d8-2d2f27f3b685" x="542" y="308" width="280" height="210" backcolor="#FFFFFF">
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<pen lineColor="#DEE2E6"/>
+		</element>
+		<element kind="rectangle" uuid="17d9ab4c-89c2-4a70-b0c6-8841850f7262" x="542" y="308" width="5" height="210" backcolor="#FFC107">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<pen lineWidth="0.0"/>
+		</element>
+		<element kind="staticText" uuid="952c6f0e-8dd7-4f8d-a1fc-54ed6e0498cf" x="556" y="316" width="252" height="16" forecolor="#212529" fontName="DejaVu Sans" fontSize="11.0" bold="true" hTextAlign="Left" vTextAlign="Middle">
+			<text><![CDATA[Usuarios nuevos]]></text>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+		</element>
+		<element kind="staticText" uuid="f47e2784-4981-4e21-ab21-5385d7efa740" x="556" y="332" width="252" height="12" forecolor="#6C757D" fontName="DejaVu Sans" fontSize="8.0" bold="false" hTextAlign="Left" vTextAlign="Middle">
+			<text><![CDATA[Clientes con compra según el día de la semana]]></text>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="image" uuid="427ed5bd-68e6-486e-aef5-bdc767fba4ed" x="264" y="116" width="544" height="166" scaleImage="FillFrame" onErrorType="Blank">
+			<expression><![CDATA[(java.awt.Image)$P{DATOS}.get("graf.tendencia")]]></expression>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="image" uuid="156c6ad3-4ef5-4c1e-8181-f48d1413e6da" x="264" y="352" width="252" height="156" scaleImage="FillFrame" onErrorType="Blank">
+			<expression><![CDATA[(java.awt.Image)$P{DATOS}.get("graf.frecuencia")]]></expression>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="image" uuid="acd91a11-143f-4426-ba18-1f7f9d9db220" x="556" y="352" width="252" height="156" scaleImage="FillFrame" onErrorType="Blank">
+			<expression><![CDATA[(java.awt.Image)$P{DATOS}.get("graf.usuarios")]]></expression>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</summary>
+</jasperReport>

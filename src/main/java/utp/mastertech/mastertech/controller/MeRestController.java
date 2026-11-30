@@ -20,6 +20,11 @@ import utp.mastertech.mastertech.model.Usuario;
 import utp.mastertech.mastertech.service.ReembolsoService;
 import utp.mastertech.mastertech.service.UsuarioService;
 import utp.mastertech.mastertech.service.VentaService;
+import org.springframework.http.CacheControl;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import utp.mastertech.mastertech.reporte.BoletaReporteService;
 
 import java.util.List;
 import java.util.Map;
@@ -47,6 +52,9 @@ public class MeRestController {
 
     @Autowired
     private ReembolsoMapper reembolsoMapper;
+
+    @Autowired
+    private BoletaReporteService boletaReporteService;
 
     @GetMapping
     public PerfilDTO verPerfil(Authentication auth) {
@@ -85,6 +93,18 @@ public class MeRestController {
         return ventaService.listarEventosDelCliente(id, auth.getName()).stream()
                 .map(envioMapper::toDTO)
                 .collect(Collectors.toList());
+    }
+
+    /** Boleta (PDF) de un pedido propio. Se sirve "inline" para que el navegador la abra en su visor. */
+    @GetMapping("/pedidos/{id}/boleta-pdf")
+    public ResponseEntity<byte[]> boletaPdf(@PathVariable Long id, Authentication auth) {
+        byte[] pdf = boletaReporteService.generarPdf(id, auth.getName());
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_PDF)
+                .header(HttpHeaders.CONTENT_DISPOSITION,
+                        ContentDisposition.inline().filename("boleta-" + id + ".pdf").build().toString())
+                .cacheControl(CacheControl.noStore())
+                .body(pdf);
     }
 
     /** El cliente pide el reembolso de un pedido propio (solo antes de que salga a reparto). */
