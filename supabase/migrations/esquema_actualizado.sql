@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict GpdRjsIEqF8pG1SkhsYnryEzUK0Ssy25zQ1uZYZhzUj3q7yGFnhH1vnT0VXfkjn
+\restrict URghdWSTODGFhJllyv5CKbsoqJrntPvS1EyyvYO6S1DTUeykDYmcv1wz96P4UwC
 
 -- Dumped from database version 17.6
 -- Dumped by pg_dump version 17.12 (Ubuntu 17.12-1.pgdg26.04+1)
@@ -1629,8 +1629,8 @@ BEGIN
   BEGIN
     generated_id := gen_random_uuid();
 
-    -- Check if payload has an 'id' key, if not, add the generated UUID
-    IF payload ? 'id' THEN
+    -- Add the generated UUID as 'id' to object payloads that don't have one
+    IF jsonb_typeof(payload) <> 'object' OR payload ? 'id' THEN
       final_payload := payload;
     ELSE
       final_payload := jsonb_set(payload, '{id}', to_jsonb(generated_id));
@@ -7688,5 +7688,5 @@ CREATE EVENT TRIGGER pgrst_drop_watch ON sql_drop
 -- PostgreSQL database dump complete
 --
 
-\unrestrict GpdRjsIEqF8pG1SkhsYnryEzUK0Ssy25zQ1uZYZhzUj3q7yGFnhH1vnT0VXfkjn
+\unrestrict URghdWSTODGFhJllyv5CKbsoqJrntPvS1EyyvYO6S1DTUeykDYmcv1wz96P4UwC
 
