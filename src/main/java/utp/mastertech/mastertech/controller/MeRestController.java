@@ -25,6 +25,7 @@ import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import utp.mastertech.mastertech.reporte.BoletaReporteService;
+import utp.mastertech.mastertech.reporte.FacturaReporteService;
 
 import java.util.List;
 import java.util.Map;
@@ -55,6 +56,9 @@ public class MeRestController {
 
     @Autowired
     private BoletaReporteService boletaReporteService;
+
+    @Autowired
+    private FacturaReporteService facturaReporteService;
 
     @GetMapping
     public PerfilDTO verPerfil(Authentication auth) {
@@ -103,6 +107,18 @@ public class MeRestController {
                 .contentType(MediaType.APPLICATION_PDF)
                 .header(HttpHeaders.CONTENT_DISPOSITION,
                         ContentDisposition.inline().filename("boleta-" + id + ".pdf").build().toString())
+                .cacheControl(CacheControl.noStore())
+                .body(pdf);
+    }
+
+    /** Factura (PDF) de un pedido propio emitido con factura. */
+    @GetMapping("/pedidos/{id}/factura-pdf")
+    public ResponseEntity<byte[]> facturaPdf(@PathVariable Long id, Authentication auth) {
+        byte[] pdf = facturaReporteService.generarPdf(id, auth.getName());
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_PDF)
+                .header(HttpHeaders.CONTENT_DISPOSITION,
+                        ContentDisposition.inline().filename("factura-" + id + ".pdf").build().toString())
                 .cacheControl(CacheControl.noStore())
                 .body(pdf);
     }

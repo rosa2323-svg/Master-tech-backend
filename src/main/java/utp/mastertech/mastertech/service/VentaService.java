@@ -143,6 +143,14 @@ public class VentaService {
     @Transactional
     public Venta procesarVenta(List<ItemPedidoDTO> itemsEntrada, Usuario usuario, String numeroOrden,
                                EntregaPedido entrega, String stripePaymentIntentId) {
+        return procesarVenta(itemsEntrada, usuario, numeroOrden, entrega, stripePaymentIntentId, null);
+    }
+
+    /** Igual que la anterior, guardando además el comprobante elegido (null = boleta). */
+    @Transactional
+    public Venta procesarVenta(List<ItemPedidoDTO> itemsEntrada, Usuario usuario, String numeroOrden,
+                               EntregaPedido entrega, String stripePaymentIntentId,
+                               ComprobantePedido comprobante) {
         Optional<Venta> existente = ventaRepository.findByNumeroOrden(numeroOrden);
         if (existente.isPresent()) {
             return existente.get();
@@ -207,6 +215,12 @@ public class VentaService {
             venta.setFechaEstimadaEntrega(entrega.fechaEstimada());
         }
         venta.setStripePaymentIntentId(stripePaymentIntentId);
+        if (comprobante != null && "FACTURA".equals(comprobante.tipo())) {
+            venta.setTipoComprobante("FACTURA");
+            venta.setRucCliente(comprobante.ruc());
+            venta.setRazonSocial(comprobante.razonSocial());
+            venta.setDireccionFiscal(comprobante.direccionFiscal());
+        }
         Venta guardada = ventaRepository.save(venta);
         registrarEvento(guardada, "Pagado", null, "Pago confirmado");
         return guardada;

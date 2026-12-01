@@ -29,6 +29,7 @@ import utp.mastertech.mastertech.model.Venta;
 import utp.mastertech.mastertech.repository.ProductoRepository;
 import utp.mastertech.mastertech.repository.PuntoRepartoRepository;
 import utp.mastertech.mastertech.repository.UsuarioRepository;
+import utp.mastertech.mastertech.dto.RucResponseDto;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -62,6 +63,9 @@ class PedidoServiceTest {
 
     @Mock
     private StripeReembolsoClient stripeReembolso;
+
+    @Mock
+    private RucService rucService;
 
     @InjectMocks
     private PedidoService service;
@@ -441,7 +445,7 @@ class PedidoServiceTest {
         Venta venta = new Venta();
         Session s = sesionPagada("ANA@x.com", "12:2,15:1");
         when(usuarioRepository.findByEmail("ana@x.com")).thenReturn(Optional.of(usuario));
-        when(ventaService.procesarVenta(anyList(), eq(usuario), anyString(), isNull(), any())).thenReturn(venta);
+        when(ventaService.procesarVenta(anyList(), eq(usuario), anyString(), isNull(), any(), any())).thenReturn(venta);
 
         try (MockedStatic<Session> stripe = mockStatic(Session.class)) {
             stripe.when(() -> Session.retrieve("cs_1")).thenReturn(s);
@@ -454,7 +458,7 @@ class PedidoServiceTest {
         @SuppressWarnings("unchecked")
         ArgumentCaptor<List<ItemPedidoDTO>> items = ArgumentCaptor.forClass(List.class);
         ArgumentCaptor<String> orden = ArgumentCaptor.forClass(String.class);
-        verify(ventaService).procesarVenta(items.capture(), eq(usuario), orden.capture(), isNull(), any());
+        verify(ventaService).procesarVenta(items.capture(), eq(usuario), orden.capture(), isNull(), any(), any());
 
         assertEquals(2, items.getValue().size());
         assertEquals(12L, items.getValue().get(0).getProductoId());
@@ -470,7 +474,7 @@ class PedidoServiceTest {
         Usuario usuario = new Usuario();
         Session s = sesionPagada("ana@x.com", "1:1");
         when(usuarioRepository.findByEmail("ana@x.com")).thenReturn(Optional.of(usuario));
-        when(ventaService.procesarVenta(anyList(), eq(usuario), anyString(), isNull(), any())).thenReturn(new Venta());
+        when(ventaService.procesarVenta(anyList(), eq(usuario), anyString(), isNull(), any(), any())).thenReturn(new Venta());
 
         try (MockedStatic<Session> stripe = mockStatic(Session.class)) {
             stripe.when(() -> Session.retrieve("cs_misma")).thenReturn(s);
@@ -479,7 +483,7 @@ class PedidoServiceTest {
         }
 
         ArgumentCaptor<String> orden = ArgumentCaptor.forClass(String.class);
-        verify(ventaService, times(2)).procesarVenta(anyList(), eq(usuario), orden.capture(), isNull(), any());
+        verify(ventaService, times(2)).procesarVenta(anyList(), eq(usuario), orden.capture(), isNull(), any(), any());
         assertEquals(orden.getAllValues().get(0), orden.getAllValues().get(1));
     }
 
@@ -497,7 +501,7 @@ class PedidoServiceTest {
         when(puntoRepartoRepository.findById(3L)).thenReturn(Optional.of(sede));
         when(cotizacionService.estimarEntrega(eq(1), eq(2), any(Instant.class)))
                 .thenReturn(new EnvioCotizacionService.VentanaEntrega(LocalDate.of(2026, 12, 1), LocalDate.of(2026, 12, 2)));
-        when(ventaService.procesarVenta(anyList(), eq(usuario), anyString(), any(EntregaPedido.class), any())).thenReturn(new Venta());
+        when(ventaService.procesarVenta(anyList(), eq(usuario), anyString(), any(EntregaPedido.class), any(), any())).thenReturn(new Venta());
 
         try (MockedStatic<Session> stripe = mockStatic(Session.class)) {
             stripe.when(() -> Session.retrieve("cs_1")).thenReturn(s);
@@ -505,7 +509,7 @@ class PedidoServiceTest {
         }
 
         ArgumentCaptor<EntregaPedido> entrega = ArgumentCaptor.forClass(EntregaPedido.class);
-        verify(ventaService).procesarVenta(anyList(), eq(usuario), anyString(), entrega.capture(), any());
+        verify(ventaService).procesarVenta(anyList(), eq(usuario), anyString(), entrega.capture(), any(), any());
         EntregaPedido e = entrega.getValue();
         assertEquals("DOMICILIO", e.tipo());
         assertEquals(0, new BigDecimal("12.00").compareTo(e.costoEnvio()));
@@ -556,7 +560,7 @@ class PedidoServiceTest {
     void elWebhookRegistraLaVentaDeUnaSesionPagada() {
         Usuario usuario = new Usuario();
         when(usuarioRepository.findByEmail("ana@x.com")).thenReturn(Optional.of(usuario));
-        when(ventaService.procesarVenta(anyList(), eq(usuario), anyString(), isNull(), any())).thenReturn(new Venta());
+        when(ventaService.procesarVenta(anyList(), eq(usuario), anyString(), isNull(), any(), any())).thenReturn(new Venta());
 
         try (MockedStatic<Session> stripe = mockStatic(Session.class)) {
             Session sesion = sesionPagada("ana@x.com", "1:2");
@@ -564,7 +568,7 @@ class PedidoServiceTest {
             service.registrarPagoDeSesion("cs_1");
         }
 
-        verify(ventaService).procesarVenta(anyList(), eq(usuario), anyString(), isNull(), any());
+        verify(ventaService).procesarVenta(anyList(), eq(usuario), anyString(), isNull(), any(), any());
     }
 
     @Test
@@ -599,7 +603,7 @@ class PedidoServiceTest {
         Usuario usuario = new Usuario();
         Venta existente = new Venta();
         when(usuarioRepository.findByEmail("ana@x.com")).thenReturn(Optional.of(usuario));
-        when(ventaService.procesarVenta(anyList(), eq(usuario), anyString(), isNull(), any()))
+        when(ventaService.procesarVenta(anyList(), eq(usuario), anyString(), isNull(), any(), any()))
                 .thenThrow(new DataIntegrityViolationException("numero_orden duplicado"))
                 .thenReturn(existente);
 
@@ -616,7 +620,7 @@ class PedidoServiceTest {
         Session s = sesionPagada("ana@x.com", "1:2");
         when(s.getPaymentIntent()).thenReturn("pi_9");
         when(usuarioRepository.findByEmail("ana@x.com")).thenReturn(Optional.of(usuario));
-        when(ventaService.procesarVenta(anyList(), eq(usuario), anyString(), isNull(), any()))
+        when(ventaService.procesarVenta(anyList(), eq(usuario), anyString(), isNull(), any(), any()))
                 .thenThrow(new StockInsuficienteException("Sin stock"));
 
         try (MockedStatic<Session> stripe = mockStatic(Session.class)) {
@@ -633,7 +637,7 @@ class PedidoServiceTest {
         Session s = sesionPagada("ana@x.com", "1:2");
         when(s.getPaymentIntent()).thenReturn("pi_9");
         when(usuarioRepository.findByEmail("ana@x.com")).thenReturn(Optional.of(usuario));
-        when(ventaService.procesarVenta(anyList(), eq(usuario), anyString(), isNull(), any()))
+        when(ventaService.procesarVenta(anyList(), eq(usuario), anyString(), isNull(), any(), any()))
                 .thenThrow(new StockInsuficienteException("Sin stock"));
 
         try (MockedStatic<Session> stripe = mockStatic(Session.class)) {
@@ -642,5 +646,29 @@ class PedidoServiceTest {
             assertTrue(ex.getMessage().contains("devolvimos el pago"));
         }
         verify(stripeReembolso).reembolsar("pi_9", "reembolso-sin-stock-cs_1");
+    }
+
+    @Test
+    void crearCheckoutConFacturaGuardaLosDatosDeSunatEnLaMetadata() {
+        RucResponseDto ruc = new RucResponseDto();
+        ruc.setRazonSocial("EMPRESA SAC");
+        ruc.setDireccion("Av. Lima 100");
+        when(rucService.consultarYValidar("20123456789")).thenReturn(ruc);
+        carritoConUnProducto();
+        when(puntoRepartoRepository.findById(3L)).thenReturn(Optional.of(sedeRecojo(3, true, true)));
+        Session sesion = mock(Session.class);
+        ArgumentCaptor<SessionCreateParams> params = ArgumentCaptor.forClass(SessionCreateParams.class);
+
+        try (MockedStatic<Session> stripe = mockStatic(Session.class)) {
+            stripe.when(() -> Session.create(any(SessionCreateParams.class))).thenReturn(sesion);
+            service.crearCheckout("ana@x.com", List.of(item(1, 2)), "RECOJO", null, 3L, "FACTURA", "20123456789");
+            stripe.verify(() -> Session.create(params.capture()));
+        }
+
+        Map<String, String> m = params.getValue().getMetadata();
+        assertEquals("FACTURA", m.get("comp"));
+        assertEquals("20123456789", m.get("ruc"));
+        assertEquals("EMPRESA SAC", m.get("rsocial"));
+        assertEquals("Av. Lima 100", m.get("dfiscal"));
     }
 }

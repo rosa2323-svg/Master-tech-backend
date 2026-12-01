@@ -48,6 +48,10 @@ public class VentaMapper {
         dto.setFechaEntregaReal(venta.getFechaEntregaReal());
         dto.setFechaAnulacion(venta.getFechaAnulacion());
         dto.setMotivoAnulacion(venta.getMotivoAnulacion());
+        dto.setTipoComprobante(venta.getTipoComprobante());
+        dto.setRucCliente(venta.getRucCliente());
+        dto.setRazonSocial(venta.getRazonSocial());
+        dto.setDireccionFiscal(venta.getDireccionFiscal());
         if (venta.getPuntoReparto() != null) {
             dto.setPuntoRepartoId(venta.getPuntoReparto().getId());
             dto.setPuntoRepartoNombre(venta.getPuntoReparto().getNombre());

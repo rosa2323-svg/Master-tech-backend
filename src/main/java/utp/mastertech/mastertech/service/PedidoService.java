@@ -15,6 +15,7 @@ import utp.mastertech.mastertech.dto.CheckoutEmbebidoDTO;
 import utp.mastertech.mastertech.dto.CotizacionDTO;
 import utp.mastertech.mastertech.dto.EntregaRequest;
 import utp.mastertech.mastertech.dto.ItemPedidoDTO;
+import utp.mastertech.mastertech.dto.RucResponseDto;
 import utp.mastertech.mastertech.exception.ConflictException;
 import utp.mastertech.mastertech.exception.PagoException;
 import utp.mastertech.mastertech.exception.ResourceNotFoundException;
@@ -77,6 +78,9 @@ public class PedidoService {
     @Autowired
     private StripeReembolsoClient stripeReembolso;
 
+    @Autowired
+    private RucService rucService;
+
     @Value("${stripe.secret.key}")
     private String stripeSecretKey;
 
@@ -94,9 +98,20 @@ public class PedidoService {
         Stripe.apiKey = stripeSecretKey;
     }
 
-    /** Crea una sesión de Checkout incrustado con tiempo límite para pagar. */
+    /** Atajo: checkout con boleta (como antes de existir el comprobante). */
     public CheckoutEmbebidoDTO crearCheckout(String email, List<ItemPedidoDTO> itemsEntrada, String tipoEntrega,
-                                EntregaRequest entrega, Long puntoRepartoId) {
+                                             EntregaRequest entrega, Long puntoRepartoId) {
+        return crearCheckout(email, itemsEntrada, tipoEntrega, entrega, puntoRepartoId, "BOLETA", null);
+    }
+
+    /**
+     * Crea una sesión de Checkout incrustado con tiempo límite para pagar.
+     * Si el comprobante es FACTURA, el RUC se valida contra SUNAT ANTES de cobrar y los datos fiscales
+     * que devuelve SUNAT (no los del cliente) se guardan en la metadata de la sesión.
+     */
+    public CheckoutEmbebidoDTO crearCheckout(String email, List<ItemPedidoDTO> itemsEntrada, String tipoEntrega,
+                                             EntregaRequest entrega, Long puntoRepartoId,
+                                             String tipoComprobante, String rucCliente) {
         List<ItemPedidoDTO> items = ventaService.consolidar(itemsEntrada);
 
         List<String> errores = ventaService.validarStock(items);
@@ -171,6 +186,18 @@ public class PedidoService {
             datosEntrega.put("plazo", cotizacion.tarifa().getDiasEntregaMin() + ":" + cotizacion.tarifa().getDiasEntregaMax());
         }
 
+        // Comprobante: la factura se valida en SUNAT antes de cobrar. Si el RUC no sirve, no se llega a Stripe.
+        Map<String, String> datosComprobante = new LinkedHashMap<>();
+        if ("FACTURA".equals(tipoComprobante)) {
+            RucResponseDto ruc = rucService.consultarYValidar(rucCliente);
+            datosComprobante.put("comp", "FACTURA");
+            datosComprobante.put("ruc", rucCliente);
+            datosComprobante.put("rsocial", recortar(ruc.getRazonSocial()));
+            datosComprobante.put("dfiscal", recortar(ruc.getDireccion()));
+        } else {
+            datosComprobante.put("comp", "BOLETA");
+        }
+
         if (stripePublishableKey == null || stripePublishableKey.isBlank()) {
             log.error("Falta configurar STRIPE_PUBLISHABLE_KEY: no se puede crear el pago");
             throw new PagoException("El pago en línea no está disponible por el momento. Inténtalo más tarde.", null);
@@ -189,6 +216,7 @@ public class PedidoService {
                     .putMetadata("email", email)
                     .putMetadata("items", metadataItems)
                     .putAllMetadata(datosEntrega)
+                    .putAllMetadata(datosComprobante)
                     .addAllLineItem(lineItems)
                     .build();
             Session session = Session.create(params);
@@ -321,11 +349,14 @@ public class PedidoService {
         List<ItemPedidoDTO> items = decodificarItems(metadata.get("items"));
         String numeroOrden = numeroOrdenDe(sessionId);
         EntregaPedido entrega = entregaDe(metadata);
+        ComprobantePedido comprobante = comprobanteDe(metadata);
         try {
-            return ventaService.procesarVenta(items, usuario, numeroOrden, entrega, session.getPaymentIntent());
+            return ventaService.procesarVenta(items, usuario, numeroOrden, entrega,
+                    session.getPaymentIntent(), comprobante);
         } catch (DataIntegrityViolationException e) {
             // /confirmar y el webhook llegaron a la vez y el otro registró primero: devolver esa venta.
-            return ventaService.procesarVenta(items, usuario, numeroOrden, entrega, session.getPaymentIntent());
+            return ventaService.procesarVenta(items, usuario, numeroOrden, entrega,
+                    session.getPaymentIntent(), comprobante);
         } catch (StockInsuficienteException e) {
             // El cliente ya pagó pero el stock se agotó mientras tanto: se le devuelve el dinero completo.
             devolverPago(session, sessionId);
@@ -367,6 +398,22 @@ public class PedidoService {
                 new BigDecimal(m.getOrDefault("km", "0")),
                 sede,
                 fecha);
+    }
+
+    /** Sesiones sin "comp" (anteriores a este cambio) son boletas. */
+    private ComprobantePedido comprobanteDe(Map<String, String> m) {
+        if (!"FACTURA".equals(m.get("comp"))) {
+            return null;
+        }
+        return new ComprobantePedido("FACTURA", m.get("ruc"), m.get("rsocial"), m.get("dfiscal"));
+    }
+
+    private String recortar(String texto) {
+        if (texto == null || texto.isBlank()) {
+            return "-";
+        }
+        String t = texto.trim();
+        return t.length() > MAX_METADATA ? t.substring(0, MAX_METADATA) : t;
     }
 
     private long aCentimos(BigDecimal soles) {

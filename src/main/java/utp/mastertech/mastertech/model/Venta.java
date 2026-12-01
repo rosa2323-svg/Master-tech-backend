@@ -81,4 +81,20 @@ public class Venta {
 
     @Column(name = "motivo_anulacion")
     private String motivoAnulacion;
+
+    // ---- Comprobante (Boleta/Factura) ----
+
+    /** BOLETA (por defecto) o FACTURA. */
+    @Column(name = "tipo_comprobante", nullable = false, length = 10)
+    private String tipoComprobante = "BOLETA";
+
+    /** Solo para FACTURA: RUC de 11 dígitos validado contra SUNAT. */
+    @Column(name = "ruc_cliente", length = 11)
+    private String rucCliente;
+
+    @Column(name = "razon_social")
+    private String razonSocial;
+
+    @Column(name = "direccion_fiscal")
+    private String direccionFiscal;
 }

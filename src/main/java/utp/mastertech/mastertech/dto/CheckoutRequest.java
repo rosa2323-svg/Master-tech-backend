@@ -28,6 +28,16 @@ public class CheckoutRequest {
     /** Sede donde se recoge; obligatoria solo para RECOJO. */
     private Long puntoRepartoId;
 
+    /** BOLETA (por defecto) o FACTURA. */
+    @NotNull(message = "El tipo de comprobante es obligatorio")
+    @Pattern(regexp = "BOLETA|FACTURA", message = "El comprobante debe ser BOLETA o FACTURA")
+    private String tipoComprobante = "BOLETA";
+
+    /** Obligatorios solo para FACTURA. */
+    private String rucCliente;
+    private String razonSocial;
+    private String direccionFiscal;
+
     @JsonIgnore
     @AssertTrue(message = "Indica la dirección de entrega")
     public boolean isEntregaCompleta() {
@@ -38,5 +48,20 @@ public class CheckoutRequest {
     @AssertTrue(message = "Elige dónde recoger tu pedido")
     public boolean isPuntoRecojoCompleto() {
         return !"RECOJO".equals(tipoEntrega) || puntoRepartoId != null;
+    }
+
+    @JsonIgnore
+    @AssertTrue(message = "El RUC debe tener 11 dígitos y empezar con 10 o 20")
+    public boolean isRucValido() {
+        if (!"FACTURA".equals(tipoComprobante)) return true;
+        return rucCliente != null && rucCliente.matches("^(10|20)\\d{9}$");
+    }
+
+    @JsonIgnore
+    @AssertTrue(message = "Para factura indica la razón social y la dirección fiscal")
+    public boolean isDatosFiscalesCompletos() {
+        if (!"FACTURA".equals(tipoComprobante)) return true;
+        return razonSocial != null && !razonSocial.isBlank()
+                && direccionFiscal != null && !direccionFiscal.isBlank();
     }
 }
