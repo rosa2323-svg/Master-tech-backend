@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict URghdWSTODGFhJllyv5CKbsoqJrntPvS1EyyvYO6S1DTUeykDYmcv1wz96P4UwC
+\restrict nRRUnmR30iFRsoGvdPiS8UJBiNaPzMSyiy4Gk993V7b4SUQ9ci736DaIDMRcFku
 
 -- Dumped from database version 17.6
 -- Dumped by pg_dump version 17.12 (Ubuntu 17.12-1.pgdg26.04+1)
@@ -5163,6 +5163,10 @@ CREATE TABLE public.ventas (
     stripe_refund_id character varying(100),
     fecha_anulacion timestamp without time zone,
     motivo_anulacion character varying(255),
+    tipo_comprobante character varying(10) DEFAULT 'BOLETA'::character varying NOT NULL,
+    ruc_cliente character varying(11),
+    razon_social character varying(255),
+    direccion_fiscal character varying(255),
     CONSTRAINT chk_ventas_estado CHECK (((estado)::text = ANY ((ARRAY['PENDIENTE'::character varying, 'COMPLETADA'::character varying, 'ANULADA'::character varying, 'Pagado'::character varying, 'Preparando'::character varying, 'En ruta'::character varying, 'Listo para recoger'::character varying, 'Entregado'::character varying])::text[]))),
     CONSTRAINT chk_ventas_tipo_entrega CHECK (((tipo_entrega)::text = ANY ((ARRAY['DOMICILIO'::character varying, 'RECOJO'::character varying])::text[])))
 );
@@ -7688,5 +7692,5 @@ CREATE EVENT TRIGGER pgrst_drop_watch ON sql_drop
 -- PostgreSQL database dump complete
 --
 
-\unrestrict URghdWSTODGFhJllyv5CKbsoqJrntPvS1EyyvYO6S1DTUeykDYmcv1wz96P4UwC
+\unrestrict nRRUnmR30iFRsoGvdPiS8UJBiNaPzMSyiy4Gk993V7b4SUQ9ci736DaIDMRcFku
 
