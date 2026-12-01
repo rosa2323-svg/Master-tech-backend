@@ -48,7 +48,8 @@ public class PedidoRestController {
     public CheckoutEmbebidoDTO checkout(@Valid @RequestBody CheckoutRequest request,
                                         Authentication authentication) {
         return pedidoService.crearCheckout(authentication.getName(), request.getItems(),
-                request.getTipoEntrega(), request.getEntrega(), request.getPuntoRepartoId());
+                request.getTipoEntrega(), request.getEntrega(), request.getPuntoRepartoId(),
+                request.getTipoComprobante(), request.getRucCliente());
     }
 
     /** Se llama al volver de Stripe: verifica el pago y registra la venta. */

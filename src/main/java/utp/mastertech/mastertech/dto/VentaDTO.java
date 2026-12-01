@@ -62,5 +62,13 @@ public class VentaDTO {
 
     private String motivoAnulacion;
 
+    private String tipoComprobante;
+
+    private String rucCliente;
+
+    private String razonSocial;
+
+    private String direccionFiscal;
+
     private List<DetalleVentaDTO> detalles;
 }

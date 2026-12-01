@@ -69,6 +69,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/v1/despacho/**").hasAnyRole("DESPACHADOR", "ADMIN")
                         // Reembolsos: el despachador y el admin ven las solicitudes y las aprueban o rechazan
                         .requestMatchers("/api/v1/reembolsos/**").hasAnyRole("DESPACHADOR", "ADMIN")
+                        .requestMatchers("/api/auth/me", "/api/v1/me/**", "/api/v1/pedidos/**", "/api/v1/ruc/**").authenticated()
                         // Todo lo demás de la API es solo para administradores
                         .requestMatchers("/api/v1/**").hasRole("ADMIN")
                         .anyRequest().denyAll()
