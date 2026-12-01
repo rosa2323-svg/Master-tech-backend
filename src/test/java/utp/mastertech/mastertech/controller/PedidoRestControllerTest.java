@@ -67,7 +67,7 @@ class PedidoRestControllerTest {
 
     @Test
     void checkoutDevuelveLosDatosParaMontarElPagoIncrustado() throws Exception {
-        when(pedidoService.crearCheckout(eq("ana@x.com"), anyList(), eq("DOMICILIO"), any(EntregaRequest.class), isNull()))
+        when(pedidoService.crearCheckout(eq("ana@x.com"), anyList(), eq("DOMICILIO"), any(EntregaRequest.class), isNull(), any(), any()))
                 .thenReturn(new utp.mastertech.mastertech.dto.CheckoutEmbebidoDTO("cs_secret_abc", "pk_test_1", 1790000000L));
 
         String cuerpo = mvc.perform(post("/api/v1/pedidos/checkout")
@@ -104,7 +104,7 @@ class PedidoRestControllerTest {
 
     @Test
     void checkoutSinStockDevuelve409() throws Exception {
-        when(pedidoService.crearCheckout(eq("ana@x.com"), anyList(), eq("DOMICILIO"), any(EntregaRequest.class), isNull()))
+        when(pedidoService.crearCheckout(eq("ana@x.com"), anyList(), eq("DOMICILIO"), any(EntregaRequest.class), isNull(), any(), any()))
                 .thenThrow(new StockInsuficienteException(List.of("Solo hay 1 unidades disponibles de \"Mouse\".")));
 
         mvc.perform(post("/api/v1/pedidos/checkout")
@@ -127,7 +127,7 @@ class PedidoRestControllerTest {
 
     @Test
     void checkoutSinCoberturaDevuelve400ConElMensaje() throws Exception {
-        when(pedidoService.crearCheckout(eq("ana@x.com"), anyList(), eq("DOMICILIO"), any(EntregaRequest.class), isNull()))
+        when(pedidoService.crearCheckout(eq("ana@x.com"), anyList(), eq("DOMICILIO"), any(EntregaRequest.class), isNull(), any(), any()))
                 .thenThrow(new IllegalArgumentException("Todavía no llegamos a esa dirección."));
 
         String cuerpo = mvc.perform(post("/api/v1/pedidos/checkout")
@@ -172,7 +172,7 @@ class PedidoRestControllerTest {
 
     @Test
     void checkoutParaRecojoNoNecesitaDireccion() throws Exception {
-        when(pedidoService.crearCheckout(eq("ana@x.com"), anyList(), eq("RECOJO"), isNull(), eq(3L)))
+        when(pedidoService.crearCheckout(eq("ana@x.com"), anyList(), eq("RECOJO"), isNull(), eq(3L), any(), any()))
                 .thenReturn(new utp.mastertech.mastertech.dto.CheckoutEmbebidoDTO("cs_secret_recojo", "pk_test_1", 1790000000L));
 
         String cuerpo = mvc.perform(post("/api/v1/pedidos/checkout")
