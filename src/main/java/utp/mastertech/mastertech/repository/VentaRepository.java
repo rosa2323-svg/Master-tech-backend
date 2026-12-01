@@ -70,7 +70,6 @@ public interface VentaRepository extends JpaRepository<Venta, Long> {
             FROM ventas v
             WHERE v.fecha >= :desde
               AND v.fecha <  :hasta
-              AND v.estado <> 'ANULADA'
             GROUP BY 1
             ORDER BY 1
             """, nativeQuery = true)

@@ -438,7 +438,7 @@
 			<pen lineColor="#DEE2E6"/>
 		</element>
 		<element kind="staticText" uuid="4cf04e91-2455-41a2-bb14-0463ef816226" x="35" y="137" width="525" height="20" forecolor="#DC3545" fontName="DejaVu Sans" fontSize="9.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
-			<text><![CDATA[ENVÍO GRATIS A TODO EL PERÚ • GARANTÍA OFICIAL 12 MESES • SOPORTE TÉCNICO 24/7]]></text>
+			<text><![CDATA[ENVÍOS A TODO LIMA METROPOLITANA]]></text>
 			<property name="com.jaspersoft.studio.unit.x" value="px"/>
 			<property name="com.jaspersoft.studio.unit.width" value="px"/>
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
