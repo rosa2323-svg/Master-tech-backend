@@ -20,6 +20,7 @@ import utp.mastertech.mastertech.model.Usuario;
 import utp.mastertech.mastertech.model.Venta;
 import utp.mastertech.mastertech.repository.VentaRepository;
 import utp.mastertech.mastertech.service.VentaService;
+import utp.mastertech.mastertech.service.PdfStorageService;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -49,6 +50,8 @@ public class BoletaReporteService {
     private VentaRepository ventaRepository;
     @Autowired
     private PlatformTransactionManager transacciones;
+    @Autowired
+    private PdfStorageService pdfStorage;
 
     private volatile JasperReport plantillaCompilada;
 
@@ -66,7 +69,9 @@ public class BoletaReporteService {
         try {
             JasperPrint impreso = JasperFillManager.fillReport(plantilla(), parametros,
                     new JRMapCollectionDataSource(boleta.filas()));
-            return JasperExportManager.exportReportToPdf(impreso);
+            byte[] pdf = JasperExportManager.exportReportToPdf(impreso);
+            pdfStorage.guardarBoleta(ventaId, pdf);
+            return pdf;
         } catch (JRException e) {
             throw new IllegalStateException("No se pudo generar la boleta: " + e.getMessage(), e);
         }

@@ -19,6 +19,7 @@ import utp.mastertech.mastertech.repository.ConteoDiaProjection;
 import utp.mastertech.mastertech.repository.UsuarioRepository;
 import utp.mastertech.mastertech.repository.VentaRepository;
 import utp.mastertech.mastertech.service.DashboardService;
+import utp.mastertech.mastertech.service.PdfStorageService;
 
 import java.awt.Color;
 import java.io.IOException;
@@ -58,6 +59,8 @@ public class DashboardReporteService {
     private VentaRepository ventaRepository;
     @Autowired
     private UsuarioRepository usuarioRepository;
+    @Autowired
+    private PdfStorageService pdfStorage;
 
     private volatile JasperReport plantillaCompilada;
 
@@ -67,7 +70,9 @@ public class DashboardReporteService {
         parametros.put(JRParameter.REPORT_LOCALE, new Locale("es", "PE"));
         try {
             JasperPrint impreso = JasperFillManager.fillReport(plantilla(), parametros, new JREmptyDataSource(1));
-            return JasperExportManager.exportReportToPdf(impreso);
+            byte[] pdf = JasperExportManager.exportReportToPdf(impreso);
+            pdfStorage.guardarDashboard(desde, hasta, pdf);
+            return pdf;
         } catch (JRException e) {
             throw new IllegalStateException("No se pudo generar el PDF del dashboard: " + e.getMessage(), e);
         }
