@@ -64,5 +64,15 @@ public interface VentaRepository extends JpaRepository<Venta, Long> {
     Long ordenesEntre(@Param("desde") LocalDateTime desde,
                       @Param("hasta") LocalDateTime hasta);
 
-
+    @Query(value = """
+            SELECT CAST(v.fecha AS date)                          AS dia,
+                   COUNT(DISTINCT COALESCE(v.usuario_id, -v.id))  AS total
+            FROM ventas v
+            WHERE v.fecha >= :desde
+              AND v.fecha <  :hasta
+            GROUP BY 1
+            ORDER BY 1
+            """, nativeQuery = true)
+    List<ConteoDiaProjection> clientesPorDia(@Param("desde") LocalDateTime desde,
+                                             @Param("hasta") LocalDateTime hasta);
 }

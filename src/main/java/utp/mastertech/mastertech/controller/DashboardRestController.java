@@ -9,6 +9,12 @@ import utp.mastertech.mastertech.dto.TendenciaPuntoDTO;
 import utp.mastertech.mastertech.service.DashboardService;
 import utp.mastertech.mastertech.dto.ConcentracionIngresosDTO;
 import utp.mastertech.mastertech.dto.IngresoPromedioDTO;
+import org.springframework.http.CacheControl;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import utp.mastertech.mastertech.reporte.DashboardReporteService;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -19,6 +25,9 @@ public class DashboardRestController {
 
     @Autowired
     private DashboardService dashboardService;
+
+    @Autowired
+    private DashboardReporteService reporteService;
 
     @GetMapping("/tendencias")
     public List<TendenciaPuntoDTO> tendencias(
@@ -52,5 +61,20 @@ public class DashboardRestController {
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate desde,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate hasta) {
         return dashboardService.concentracionIngresos(desde, hasta);
+    }
+
+    @GetMapping("/reporte-pdf")
+    public ResponseEntity<byte[]> reportePdf(
+            @RequestParam(defaultValue = "dia") String agrupar,
+            @RequestParam(defaultValue = "unidades") String metrica,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate desde,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate hasta) {
+        byte[] pdf = reporteService.generarPdf(desde, hasta, agrupar, metrica);
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_PDF)
+                .header(HttpHeaders.CONTENT_DISPOSITION, ContentDisposition.inline()
+                        .filename("dashboard-kpi-" + LocalDate.now() + ".pdf").build().toString())
+                .cacheControl(CacheControl.noStore())
+                .body(pdf);
     }
 }
