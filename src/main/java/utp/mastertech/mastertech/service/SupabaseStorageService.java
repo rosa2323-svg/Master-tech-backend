@@ -16,6 +16,7 @@ import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.UUID;
+import java.util.Optional;
 
 /**
  * Sube y elimina imágenes de productos en Supabase Storage.
@@ -126,6 +127,59 @@ public class SupabaseStorageService {
 
     public boolean esImagenDelBucket(String url) {
         return url != null && url.startsWith(prefijoPublico()) && url.length() > prefijoPublico().length();
+    }
+
+    /**
+     * Sube un archivo a cualquier bucket. Si sobrescribir=true reemplaza el existente (x-upsert).
+     * @throws StorageException si Supabase no responde o rechaza la subida
+     */
+    public void subirArchivo(String bucket, String nombreArchivo, byte[] bytes,
+                             String contentType, boolean sobrescribir) {
+        HttpRequest request = HttpRequest.newBuilder(URI.create(urlObjeto(bucket, nombreArchivo)))
+                .timeout(Duration.ofSeconds(30))
+                .header("Authorization", "Bearer " + serviceKey)
+                .header("apikey", serviceKey)
+                .header("Content-Type", contentType)
+                .header("x-upsert", String.valueOf(sobrescribir))
+                .POST(HttpRequest.BodyPublishers.ofByteArray(bytes))
+                .build();
+        enviar(request, "subir", nombreArchivo);
+    }
+
+    /**
+     * Descarga un archivo de un bucket (privado o público) usando la service key.
+     * Devuelve vacío si no existe.
+     * @throws StorageException si Supabase falla por otra razón
+     */
+    public Optional<byte[]> descargarArchivo(String bucket, String nombreArchivo) {
+        HttpRequest request = HttpRequest.newBuilder(URI.create(urlObjeto(bucket, nombreArchivo)))
+                .timeout(Duration.ofSeconds(30))
+                .header("Authorization", "Bearer " + serviceKey)
+                .header("apikey", serviceKey)
+                .GET()
+                .build();
+        try {
+            HttpResponse<byte[]> response = http.send(request, HttpResponse.BodyHandlers.ofByteArray());
+            int status = response.statusCode();
+            if (status >= 200 && status < 300) {
+                return Optional.of(response.body());
+            }
+            // Supabase responde 400 o 404 según la versión cuando el objeto no existe
+            if (status == 404 || status == 400) {
+                return Optional.empty();
+            }
+            log.error("Supabase Storage rechazó 'descargar' de '{}': HTTP {}", nombreArchivo, status);
+            throw new StorageException("No se pudo descargar el archivo.");
+        } catch (IOException e) {
+            throw new StorageException("No se pudo conectar con el almacenamiento.", e);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new StorageException("La operación con el almacenamiento fue interrumpida.", e);
+        }
+    }
+
+    private String urlObjeto(String bucket, String nombreArchivo) {
+        return supabaseUrl + "/storage/v1/object/" + codificar(bucket) + "/" + codificar(nombreArchivo);
     }
 
     // ---------------------------------------------------------------- internos

@@ -18,6 +18,7 @@ import utp.mastertech.mastertech.model.Usuario;
 import utp.mastertech.mastertech.model.Venta;
 import utp.mastertech.mastertech.repository.VentaRepository;
 import utp.mastertech.mastertech.service.VentaService;
+import utp.mastertech.mastertech.service.PdfStorageService;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -38,6 +39,8 @@ public class FacturaReporteService {
     private PlatformTransactionManager transacciones;
     @Autowired
     private BoletaReporteService boletaReporteService;
+    @Autowired
+    private PdfStorageService pdfStorage;
 
     private volatile JasperReport plantillaCompilada;
 
@@ -52,7 +55,9 @@ public class FacturaReporteService {
         try {
             JasperPrint impreso = JasperFillManager.fillReport(plantilla(), parametros,
                     new JRMapCollectionDataSource(factura.filas()));
-            return JasperExportManager.exportReportToPdf(impreso);
+            byte[] pdf = JasperExportManager.exportReportToPdf(impreso);
+            pdfStorage.guardarFactura(ventaId, pdf);
+            return pdf;
         } catch (JRException e) {
             throw new IllegalStateException("No se pudo generar la factura: " + e.getMessage(), e);
         }
