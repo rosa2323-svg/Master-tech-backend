@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict fquhBqvGXzrXmb0KYlOYOrvIaoXpKSFLazaOfhEL5xZbJNovzotGdqkOIzhyIXm
+\restrict PfDlazfWQ4z9IunMlu3sfSx1sOFjGjjMnZyOugXCw0q7p3gfsqVOaibHVnaNbbX
 
 -- Dumped from database version 17.6
 -- Dumped by pg_dump version 17.12 (Ubuntu 17.12-1.pgdg26.04+1)
@@ -2138,19 +2138,9 @@ $$;
 --
 
 CREATE FUNCTION storage.extension(name text) RETURNS text
-    LANGUAGE plpgsql IMMUTABLE
+    LANGUAGE sql IMMUTABLE PARALLEL SAFE
     AS $$
-DECLARE
-    _parts text[];
-    _filename text;
-BEGIN
-    -- Split on "/" to get path segments
-    SELECT string_to_array(name, '/') INTO _parts;
-    -- Get the last path segment (the actual filename)
-    SELECT _parts[array_length(_parts, 1)] INTO _filename;
-    -- Extract extension: reverse, split on '.', then reverse again
-    RETURN reverse(split_part(reverse(_filename), '.', 1));
-END
+    SELECT reverse(split_part(reverse((string_to_array(name, '/'))[array_length(string_to_array(name, '/'), 1)]), '.', 1))
 $$;
 
 
@@ -2159,14 +2149,9 @@ $$;
 --
 
 CREATE FUNCTION storage.filename(name text) RETURNS text
-    LANGUAGE plpgsql IMMUTABLE
+    LANGUAGE sql IMMUTABLE PARALLEL SAFE
     AS $$
-DECLARE
-    _parts text[];
-BEGIN
-    SELECT string_to_array(name, '/') INTO _parts;
-    RETURN _parts[array_length(_parts, 1)];
-END
+    SELECT (string_to_array(name, '/'))[array_length(string_to_array(name, '/'), 1)]
 $$;
 
 
@@ -2175,16 +2160,9 @@ $$;
 --
 
 CREATE FUNCTION storage.foldername(name text) RETURNS text[]
-    LANGUAGE plpgsql IMMUTABLE
+    LANGUAGE sql IMMUTABLE PARALLEL SAFE
     AS $$
-DECLARE
-    _parts text[];
-BEGIN
-    -- Split on "/" to get path segments
-    SELECT string_to_array(name, '/') INTO _parts;
-    -- Return everything except the last segment
-    RETURN _parts[1 : array_length(_parts,1) - 1];
-END
+    SELECT (string_to_array(name, '/'))[1 : array_length(string_to_array(name, '/'), 1) - 1]
 $$;
 
 
@@ -7694,5 +7672,5 @@ CREATE EVENT TRIGGER pgrst_drop_watch ON sql_drop
 -- PostgreSQL database dump complete
 --
 
-\unrestrict fquhBqvGXzrXmb0KYlOYOrvIaoXpKSFLazaOfhEL5xZbJNovzotGdqkOIzhyIXm
+\unrestrict PfDlazfWQ4z9IunMlu3sfSx1sOFjGjjMnZyOugXCw0q7p3gfsqVOaibHVnaNbbX
 
